@@ -38,6 +38,8 @@ FAQ = [
      "Den Ausbau von Asbest machen wir nicht selbst. Fällt uns bei der Besichtigung etwas Verdächtiges auf, wird es geprüft und von einem zugelassenen Fachbetrieb entfernt. Farben, Öle oder Chemikalien nennen Sie uns bitte vorher, dann planen wir sie getrennt ein."),
 ]
 
+LOGO = open(ROOT / "logo.svg").read().replace("<svg ", '<svg aria-hidden="true" ', 1) if (ROOT / "logo.svg").exists() else ""
+
 CSS = """
 :root{--bg:#faf7f2;--ink:#1f1d1a;--mut:#5d574f;--line:#e4ddd2;--acc:#d9480f;--acc2:#b83a0a;--card:#fff;--ok:#2f6b3a}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -130,6 +132,22 @@ section:nth-of-type(even){background:var(--card)}
 h2{text-align:left}
 
 .legal h1{font-size:34px}.legal h2{font-size:22px;margin-top:28px}
+/* Farbe Giftgrün auf Dunkel */
+:root{--ink:#0c110e;--acc:#9cff2e;--acc2:#2f7a0a;--ok:#2f7a0a}
+a{color:#2f7a0a}
+header{background:#0c110e}
+.brand{gap:12px}.brand svg{width:42px;height:42px;flex:0 0 auto}
+.btn-acc{background:#9cff2e;color:#0c110e}.btn-acc:hover{background:#b6ff63}
+.btn-wa{background:#0c110e;color:#fff}
+.hero{background:#0c110e}
+.hero .kicker{color:#9cff2e}
+.hero .facts li:before{color:#9cff2e}
+.hero figure img{opacity:.30}
+.steps li:before{background:#0c110e;color:#9cff2e}
+.kontakt{background:#0c110e}
+.kontakt .btn-wa{background:#fff;color:#0c110e}
+summary:after{color:#2f7a0a}
+footer a{color:#4b5650}
 """
 
 def esc(s): return html.escape(s, quote=True)
@@ -148,13 +166,13 @@ def head(title, desc, path, extra=""):
 <meta property="og:type" content="website"><meta property="og:locale" content="de_DE">
 <meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{DOMAIN}{path}"><meta property="og:image" content="{DOMAIN}/img/wohnung-wohnzimmer-vorher-nachher.jpg">
-<meta name="theme-color" content="#faf7f2">
+<meta name="theme-color" content="#0c110e">
 <style>{CSS}</style>
 {extra}
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="/"><span>Wohnungsauflösung Hamburg<small>von {esc(F['name'])}</small></span></a>
+<a class="brand" href="/" aria-label="Startseite">{LOGO}<span>Wohnungsauflösung Hamburg<small>von {esc(F['name'])}</small></span></a>
 <a class="btn btn-acc hdr-tel" href="tel:{F['tel_link']}" aria-label="Anrufen: {F['tel']}">☎ <span>{F['tel']}</span></a>
 </div></header>
 """
