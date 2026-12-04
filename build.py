@@ -108,6 +108,27 @@ footer a{color:var(--mut)}
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px;background:rgba(250,247,242,.97);border-top:1px solid var(--line)}
 @media(min-width:760px){.mbar{display:none}footer{padding-bottom:40px}}
 .legal{max-width:760px;padding:36px 20px 60px;margin:0 auto}
+/* Design B Standard */
+:root{--bg:#ffffff;--ink:#16202b;--mut:#4f5b66;--line:#e3e8ee;--acc:#e8590c;--acc2:#c2410c;--card:#f5f7fa;--ok:#1f8f4e}
+header{background:#16202b;border:0}
+.brand{color:#fff}.brand small{color:#aab4bf}
+.hero{position:relative;padding:0;color:#fff;overflow:hidden;max-width:none;background:#16202b}
+.hero .hero-grid{display:block;max-width:1080px;margin:0 auto;padding:100px 20px 90px}
+.hero-grid>div{position:relative;z-index:1;max-width:640px}
+.hero figure{position:absolute;inset:0;z-index:0;max-width:none}
+.hero figure picture,.hero figure img{width:100%;height:100%}
+.hero figure img{object-fit:cover;object-position:center 80%;border-radius:0;box-shadow:none;opacity:.32}
+.hero figcaption{display:none}
+.hero .lead,.hero .facts li{color:#e8edf2}
+.hero .kicker{color:#ffb38a}
+.hero .btn-out{border-color:#fff;color:#fff}
+.hero .facts li:before{color:#7ee2a8}
+.wrap.hero{max-width:none;padding:0}
+section:nth-of-type(even){background:var(--card)}
+.steps li,.card,details,table,.gal figure{background:#fff}
+.steps li:before{border-radius:8px}
+h2{text-align:left}
+
 .legal h1{font-size:34px}.legal h2{font-size:22px;margin-top:28px}
 """
 
@@ -133,7 +154,7 @@ def head(title, desc, path, extra=""):
 </head>
 <body>
 <header><div class="wrap bar">
-<a class="brand" href="/"><img src="/logo.png" alt="" width="38" height="38"><span>Wohnungsauflösung Hamburg<small>von {esc(F['name'])}</small></span></a>
+<a class="brand" href="/"><span>Wohnungsauflösung Hamburg<small>von {esc(F['name'])}</small></span></a>
 <a class="btn btn-acc hdr-tel" href="tel:{F['tel_link']}" aria-label="Anrufen: {F['tel']}">☎ <span>{F['tel']}</span></a>
 </div></header>
 """
@@ -155,8 +176,7 @@ def schema():
     biz = {
         "@context": "https://schema.org", "@type": "LocalBusiness",
         "@id": DOMAIN + "/#firma", "name": F["name"], "url": DOMAIN + "/",
-        "image": DOMAIN + "/img/wohnung-wohnzimmer-vorher-nachher.jpg", "logo": DOMAIN + "/logo.png",
-        "telephone": "+49 176 32896617", "email": F["mail"], "priceRange": "€€",
+        "image": DOMAIN + "/img/wohnung-wohnzimmer-vorher-nachher.jpg",         "telephone": "+49 176 32896617", "email": F["mail"], "priceRange": "€€",
         "address": {"@type": "PostalAddress", "streetAddress": F["strasse"], "postalCode": F["plz"],
                     "addressLocality": F["ort"], "addressCountry": "DE"},
         "areaServed": [{"@type": "City", "name": "Hamburg"}],
