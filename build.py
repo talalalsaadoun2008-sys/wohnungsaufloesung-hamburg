@@ -140,6 +140,7 @@ h2{text-align:left}
 .soz-google{background:#fff;color:#4285F4;border:1px solid #dadce0}
 .soz-facebook{background:#0866FF}
 .soz-tiktok{background:#000;box-shadow:-2px -2px 0 #25F4EE inset,2px 2px 0 #FE2C55 inset}
+.soz-instagram{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285AEB 90%)}
 .social-gross .soz{padding:0 16px 0 12px}
 footer .soz{width:42px;padding:0}
 /* Farbe Giftgrün auf Dunkel */
@@ -170,14 +171,22 @@ SOCIAL = [  # Reihenfolge der Knöpfe; Instagram folgt
     ("google", "https://maps.google.com/?cid=16462115453009829232", "Google"),
     ("facebook", "https://www.facebook.com/profile.php?id=61596222056458", "Facebook"),
     ("tiktok", "https://www.tiktok.com/@ta.abriss.entrmplu", "TikTok"),
+    ("instagram", "https://www.instagram.com/ta.abriss/", "Instagram"),
 ]
 BEWERTEN = "https://g.page/r/CXCdHtTILnXkEBM/review"
+
+IG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" style="fill:currentColor;stroke:none"/></svg>'
+
+def icon(n):
+    if n == "instagram":
+        return IG_SVG
+    return f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{SOCIAL_SVG[n]}"/></svg>'
 
 def social_row(big=False):
     out = []
     for n, u, t in SOCIAL:
         lab = f"<span>{t}</span>" if big else ""
-        out.append(f'<a class="soz soz-{n}" href="{u}" target="_blank" rel="noopener" aria-label="T&amp;A auf {t}" title="{t}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{SOCIAL_SVG[n]}"/></svg>{lab}</a>')
+        out.append(f'<a class="soz soz-{n}" href="{u}" target="_blank" rel="noopener" aria-label="T&amp;A auf {t}" title="{t}">{icon(n)}{lab}</a>')
     return f'<div class="social{" social-gross" if big else ""}">' + "".join(out) + "</div>"
 
 def esc(s): return html.escape(s, quote=True)
@@ -233,7 +242,7 @@ def schema():
             "opens": "08:00", "closes": "20:00"}],
         "sameAs": [HAUPT + "/", "https://maps.google.com/?cid=16462115453009829232",
                    "https://www.facebook.com/profile.php?id=61596222056458",
-                   "https://www.tiktok.com/@ta.abriss.entrmplu"],
+                   "https://www.tiktok.com/@ta.abriss.entrmplu", "https://www.instagram.com/ta.abriss/"],
         "makesOffer": {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Wohnungsauflösung",
                        "areaServed": "Hamburg"}},
     }
